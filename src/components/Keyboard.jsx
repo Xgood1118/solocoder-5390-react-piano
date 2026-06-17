@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState, useEffect, useCallback } from 'react'
+import React, { useMemo, useRef, useState, useLayoutEffect, useEffect, useCallback } from 'react'
 import { getWhiteKeys, getBlackKeys, isBlackKey, midiToNoteName, getKeyboardKeyForMidi } from '../utils/midi.js'
 
 const WHITE_KEY_RATIO = 0.6
@@ -20,7 +20,7 @@ export default function Keyboard({
   const whiteKeys = useMemo(() => getWhiteKeys(notes), [notes])
   const blackKeys = useMemo(() => getBlackKeys(notes), [notes])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const updateDimensions = () => {
       if (containerRef.current) {
         const rect = containerRef.current.getBoundingClientRect()
@@ -37,7 +37,7 @@ export default function Keyboard({
     }
   }, [])
 
-  const whiteKeyWidth = dimensions.width / whiteKeys.length
+  const whiteKeyWidth = Math.max(1, dimensions.width / whiteKeys.length)
 
   const getKeyPositions = useCallback(() => {
     const positions = new Map()
@@ -154,14 +154,16 @@ export default function Keyboard({
     const pos = keyPositions.get(midi)
     const keyboardKey = getKeyboardKeyForMidi(midi)
     const noteName = midiToNoteName(midi)
+    const keyWidth = Math.max(1, whiteKeyWidth - 1)
+    const keyHeight = Math.max(1, dimensions.height)
 
     return (
       <rect
         key={`white-${midi}`}
         x={pos?.x || index * whiteKeyWidth}
         y={0}
-        width={whiteKeyWidth - 1}
-        height={dimensions.height}
+        width={keyWidth}
+        height={keyHeight}
         fill={isActive ? toneColor : '#f8f8f8'}
         stroke={isActive ? toneColor : '#ccc'}
         strokeWidth={1}
@@ -195,8 +197,8 @@ export default function Keyboard({
 
     if (!pos) return null
 
-    const width = whiteKeyWidth * BLACK_KEY_WIDTH_RATIO
-    const height = dimensions.height * BLACK_KEY_HEIGHT_RATIO
+    const width = Math.max(1, whiteKeyWidth * BLACK_KEY_WIDTH_RATIO)
+    const height = Math.max(1, dimensions.height * BLACK_KEY_HEIGHT_RATIO)
 
     return (
       <rect
@@ -266,7 +268,7 @@ export default function Keyboard({
     )
   }
 
-  const viewbox = `0 0 ${dimensions.width} ${dimensions.height}`
+  const viewbox = `0 0 ${Math.max(1, dimensions.width)} ${Math.max(1, dimensions.height)}`
 
   return (
     <div
