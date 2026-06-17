@@ -1,0 +1,1 @@
+键盘首屏控制台抛 22 次 SVG 错 width: A negative value is not valid. ("-1")。Keyboard.jsx 第 17 行 useState 初始 width=0，第 163 行 width={whiteKeyWidth-1} 减出 -1。修：用 Math.max(1,...) 钳制或 useLayoutEffect 同步读尺寸。

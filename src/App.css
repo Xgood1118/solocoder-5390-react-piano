@@ -1,0 +1,569 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  overscroll-behavior: contain;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.mobile-hint-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.mobile-hint-content {
+  text-align: center;
+  padding: 40px;
+}
+
+.mobile-hint-content h2 {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.mobile-hint-content p {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #aaa;
+}
+
+.mobile-hint-content .hint-sub {
+  font-size: 14px;
+  color: #666;
+}
+
+.start-btn {
+  margin-top: 24px;
+  padding: 16px 48px;
+  font-size: 18px;
+  background: #4ecdc4;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.start-btn:active {
+  transform: scale(0.95);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.app-title {
+  font-size: 24px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4ecdc4, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chord-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.chord-symbol {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.chord-name {
+  font-size: 14px;
+  color: #888;
+}
+
+.audio-init-btn {
+  padding: 10px 20px;
+  background: #4ecdc4;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.spectrum-container {
+  flex-shrink: 0;
+  height: 100px;
+  min-height: 80px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.spectrum-canvas {
+  display: block;
+}
+
+.controls-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.control-group {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.control-label {
+  display: block;
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.control-label-sm {
+  font-size: 11px;
+  color: #666;
+  margin-right: 8px;
+}
+
+.control-value {
+  font-size: 13px;
+  font-weight: 500;
+  margin-right: 8px;
+  min-width: 70px;
+  display: inline-block;
+}
+
+.tone-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tone-btn {
+  padding: 8px 12px;
+  border: 2px solid;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tone-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tone-btn.active {
+  box-shadow: 0 0 15px currentColor;
+}
+
+.recorder-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.record-btn, .play-btn, .export-btn {
+  padding: 8px 14px;
+  border: 2px solid #4ecdc4;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.record-btn.active {
+  background: #ef4444;
+  border-color: #ef4444;
+  animation: recordPulse 1s infinite;
+}
+
+@keyframes recordPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.play-btn:hover:not(:disabled), .export-btn:hover:not(:disabled) {
+  background: rgba(78, 205, 196, 0.2);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.recording-time {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #4ecdc4;
+  min-width: 60px;
+}
+
+.warning-banner {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid #ef4444;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #ef4444;
+}
+
+.metronome-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.metronome-toggle {
+  padding: 8px 14px;
+  border: 2px solid #f59e0b;
+  border-radius: 6px;
+  background: transparent;
+  color: #f59e0b;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.metronome-toggle.active {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.metronome-beats {
+  display: flex;
+  gap: 6px;
+}
+
+.beat-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #333;
+  border: 2px solid #555;
+  transition: all 0.1s;
+}
+
+.beat-indicator.strong {
+  border-color: #f59e0b;
+}
+
+.beat-indicator.active {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+  transform: scale(1.2);
+}
+
+.bpm-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 100px;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #f59e0b;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #f59e0b;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.timesig-control {
+  display: flex;
+  gap: 4px;
+}
+
+.timesig-btn {
+  padding: 6px 10px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.timesig-btn.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+.other-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.octave-control {
+  display: flex;
+  align-items: center;
+}
+
+.octave-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.octave-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: transparent;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.octave-btn.active {
+  background: #a855f7;
+  border-color: #a855f7;
+  color: #fff;
+}
+
+.sustain-btn {
+  padding: 8px 14px;
+  border: 2px solid #ec4899;
+  border-radius: 6px;
+  background: transparent;
+  color: #ec4899;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sustain-btn.active {
+  background: #ec4899;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+}
+
+.sustain-hint {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+.keyboard-wrapper {
+  flex: 1;
+  min-height: 200px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.keyboard-container {
+  width: 100%;
+  height: 100%;
+}
+
+.app-footer {
+  flex-shrink: 0;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.keyboard-hint {
+  font-size: 12px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.keyboard-hint kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #aaa;
+}
+
+.hint-sep {
+  margin: 0 8px;
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .app-title {
+    font-size: 18px;
+  }
+
+  .chord-display {
+    padding: 6px 12px;
+  }
+
+  .chord-symbol {
+    font-size: 22px;
+  }
+
+  .spectrum-container {
+    height: 70px;
+    min-height: 60px;
+  }
+
+  .controls-panel {
+    gap: 8px;
+  }
+
+  .control-group {
+    min-width: 100%;
+    padding: 10px;
+  }
+
+  .keyboard-hint {
+    display: none;
+  }
+
+  .keyboard-wrapper {
+    padding: 6px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 768px) {
+  .spectrum-container {
+    height: 50px;
+  }
+
+  .keyboard-wrapper {
+    min-height: 180px;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 768px) {
+  .app-container {
+    padding: 6px;
+  }
+
+  .app-header {
+    padding: 4px 0;
+  }
+
+  .app-title {
+    font-size: 16px;
+  }
+
+  .spectrum-container {
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .controls-panel {
+    gap: 6px;
+  }
+
+  .control-group {
+    padding: 6px 8px;
+    min-width: auto;
+  }
+
+  .control-label {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  .tone-btn, .record-btn, .play-btn, .export-btn, .metronome-toggle, .sustain-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .keyboard-wrapper {
+    min-height: 150px;
+  }
+}
